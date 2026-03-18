@@ -1,0 +1,28 @@
+<html>
+    <body>
+        <div>
+            <button onclick="startLiveness()">Start Liveness</button>
+            <pre
+                id="response"
+                style="background: #f4f4f4; padding: 10px; margin-top: 20px"
+            ></pre>
+        </div>
+        <script src="https://liveness.everify.gov.ph/js/everify-liveness-sdk.min.js"></script>
+        <script>
+            function startLiveness() {
+                window
+                    .eKYC()
+                    .start({
+                        pubKey: "eyJpdiI6ImFtVXk0ZzNpUDRTZjUrM2NhMXhhRkE9PSIsInZhbHVlIjoiQWVIRkxVL3FveG9qbHdaRWlpR0Iwdz09IiwibWFjIjoiMzIwMmY5OTdiZTUzOTRjYjRiN2RlMTE1OGE1NDc3ODQ3YjUxOTlmODBhMTgxN2U3MjlmNzA5M2U4YjI2OTJmYiIsInRhZyI6IiJ9",
+                    })
+                    .then((data) => {
+                        const el = document.getElementById("response");
+                        el.textContent = JSON.stringify(data, undefined, 2);
+                    })
+                    .catch((err) => {
+                        console.log("error", err);
+                    });
+            }
+        </script>
+    </body>
+</html>
